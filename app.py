@@ -56,7 +56,7 @@ def yukle():
     satis["kategori_analiz"] = satis["kategori"].map(lambda x: temiz_ad(x, "kategori"))
     satis["bolge_analiz"] = satis["bolge"].map(lambda x: temiz_ad(x, "bolge"))
     satis["sehir_analiz"] = satis["sehir"].astype(str).str.strip()
-    satis["urun_analiz"] = satis["urun_adi"].astype(str).str.strip()
+    satis["urun_analiz"] = satis["urun_adi"].astype(str).str.strip().replace("Zaman Yönetimi", "Zaman Yönetimi (Kitap)")
     satis["odeme_analiz"] = satis["odeme_turu"].map(lambda x: {"kredikarti":"Kredi Kartı","dijitalcuzdan":"Dijital Cüzdan","bankakarti":"Banka Kartı","havaleeft":"Havale/EFT","havale":"Havale/EFT","eft":"Havale/EFT","kapidaodeme":"Kapıda Ödeme","kart":"Kart (Belirtilmemiş)"}.get(norm(x), str(x).strip()) if pd.notna(x) else "Bilinmiyor")
     satis["ay"] = satis["siparis_tarihi"].dt.to_period("M").astype(str)
     satis["yil"] = satis["siparis_tarihi"].dt.year.astype(str)
